@@ -1,4 +1,4 @@
-import Redis from "ioredis";
+import { Redis } from "ioredis";
 import dotenv from "dotenv";
 
 dotenv.config();
@@ -10,7 +10,7 @@ const redis = new Redis({
 
   maxRetriesPerRequest: 3,
 
-  retryStrategy(times) {
+  retryStrategy(times: number) {
     const delay = Math.min(times * 500, 5000);
     return delay;
   },
@@ -24,7 +24,7 @@ redis.on("ready", () => {
   console.log("Redis is ready to accept commands");
 });
 
-redis.on("error", (error) => {
+redis.on("error", (error: Error) => {
   console.error("Redis connection error:", error.message);
 });
 
