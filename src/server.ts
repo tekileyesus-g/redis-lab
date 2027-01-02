@@ -4,6 +4,7 @@ import redis from "./config/redis.js";
 
 import stringRoutes from "./routes/string.routes.js";
 import hashRoutes from "./routes/hash.routes.js";
+import listRoutes from "./routes/list.routes.js";
 
 dotenv.config();
 
@@ -12,6 +13,7 @@ app.use(express.json());
 
 app.use("/api/strings", stringRoutes);
 app.use("/api/hashes", hashRoutes);
+app.use("/api/lists", listRoutes);
 
 app.get("/", (req, res) => {
   res.status(200).json({
