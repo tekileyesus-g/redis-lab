@@ -1,7 +1,9 @@
 import express from "express";
 import dotenv from "dotenv";
 import redis from "./config/redis.js";
+
 import stringRoutes from "./routes/string.routes.js";
+import hashRoutes from "./routes/hash.routes.js";
 
 dotenv.config();
 
@@ -9,6 +11,7 @@ const app = express();
 app.use(express.json());
 
 app.use("/api/strings", stringRoutes);
+app.use("/api/hashes", hashRoutes)
 
 app.get("/", (req, res) => {
   res.status(200).json({
