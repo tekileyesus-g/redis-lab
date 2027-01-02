@@ -11,7 +11,7 @@ const app = express();
 app.use(express.json());
 
 app.use("/api/strings", stringRoutes);
-app.use("/api/hashes", hashRoutes)
+app.use("/api/hashes", hashRoutes);
 
 app.get("/", (req, res) => {
   res.status(200).json({
