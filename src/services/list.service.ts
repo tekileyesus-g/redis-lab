@@ -22,7 +22,7 @@ export async function popFromList(key: string) {
   return redis.lpop(createKey(key));
 }
 
-export async function popFromListRignt(key: string) {
+export async function popFromListRight(key: string) {
   return redis.rpop(createKey(key));
 }
 
