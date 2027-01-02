@@ -55,7 +55,6 @@ export async function incrementHashField(
 }
 
 // Count fields
-
 export async function countHashField(key: string) {
   const redisKey = createKey(key);
   const value = await redis.hlen(redisKey);
